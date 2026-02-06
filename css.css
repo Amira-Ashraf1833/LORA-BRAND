@@ -1,0 +1,488 @@
+ /* تعريف الألوان الأساسية المستوحاة من الشعار */
+        :root {
+            --main-gold: #B8860B;      /* DarkGoldenrod - لون ذهبي غني */
+            --text-dark: #9e702c;      /* بني غامق ترابي للنصوص */
+            --background-light: #FFF9F0; /* خلفية بيضاء كريمية دافئة */
+            --accent-olive: #496350;   /* لون زيتوني هادئ للتفاعلات */
+            --transition-speed: 0.4s;  /* زيادة مدة الانتقال قليلاً */
+        }
+
+        /* إعدادات عامة */
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--background-light);
+            margin: 0;
+            padding: 0;
+            direction: rtl;
+            overflow-x: hidden;
+        }
+
+        /* ---------------------------------- */
+        /* ✅ CSS for Animations */
+        /* ---------------------------------- */
+
+        /* الحالة الأولية للعناصر المخفية (تظهر من الأسفل) */
+        .animated-element {
+            opacity: 0;
+            transform: translateY(30px); /* يبدأ من 30 بكسل تحت موقعه الأصلي */
+            transition: opacity 1s ease-out, transform 1s ease-out; /* حركة بطيئة وسلسة */
+            will-change: opacity, transform; /* تحسين أداء الحركة */
+        }
+
+        /* العناصر الموجودة في قسم الغلاف (Hero) - تظهر بشكل سلس فقط (Fade Up) */
+        .cover-box .animated-element {
+            /* نستخدم translateY(30px) الافتراضي لـ Fade Up */
+            transition: opacity 1.2s ease-out, transform 1.2s ease-out;
+            transition-delay: var(--animation-delay, 0s); /* تأخير من JS */
+        }
+
+        /* الحالة النهائية للعناصر الظاهرة */
+        .animated-element.is-visible {
+            opacity: 1;
+            transform: translate(0, 0); /* العودة إلى الوضع الأصلي */
+        }
+
+        /* الحركة المتتابعة لبطاقات المنتجات */
+        .product-card.animated-element {
+            transition-delay: var(--animation-delay, 0s); /* متغير يتم تعيينه بواسطة JS */
+            transition-duration: 0.5s;
+
+        }
+
+        /* ---------------------------------- */
+        /* ✅ Hover Effect for Hero Image */
+        /* ---------------------------------- */
+
+        .cover-box img {
+            width: 400px;
+            max-width: 100%;
+            height: auto;
+            border-radius: 50%;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+            transition: transform var(--transition-speed) ease;
+            object-fit: cover; /* لضمان عدم تشوه الصورة */
+        }
+
+        /* تأثير التكبير عند مرور الماوس (Focus Effect) */
+        .cover-box img:hover {
+            transform: scale(1.05); /* تكبير بنسبة 5% */
+            box-shadow: 0 10px 30px rgba(184, 134, 11, 0.3); /* ظل ذهبي أكبر */
+        }
+
+
+        /* ---------------------------------- */
+        /* ✅ Navbar (كما هو) */
+        /* ---------------------------------- */
+        nav {
+            background-color: var(--main-gold);
+            border-radius: 0 0 25px 25px; 
+            padding: 15px 5%;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        nav .logo img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: #FFFFFF;
+           
+            
+            transition: transform var(--transition-speed) ease, box-shadow var(--transition-speed) ease;
+        }
+
+       
+        nav .logo img:hover {
+            transform: scale(1.1); 
+             box-shadow: 0 10px 30px rgba(91, 67, 7, 0.621);
+        }
+
+        nav .nav-links {
+            flex-grow: 1;
+            text-align: center;
+            padding: 10px 0;
+        }
+
+        nav .nav-links a {
+            color: rgb(255, 251, 244);
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: bold;
+            transition: color var(--transition-speed) ease, transform var(--transition-speed) ease;
+            display: inline-block;
+            padding: 5px 0;
+            font-size: 20px;
+        }
+
+        nav .nav-links a:hover {
+            color: var(--accent-olive);
+            transform: scale(1.05);
+        }
+   /* 2. أنماط أيقونات التواصل الاجتماعي في شريط التنقل (Navbar) - تأثير التوهج المزدوج والانيميشن */
+        .nav-social-icon {
+            /* تحديث الانتقال ليشمل التحويل واللون وتظليل النص (للتوهج) */
+            transition: transform 0.3s ease-in-out, color 0.3s ease-in-out, text-shadow 0.3s ease-in-out;
+            padding: 0.5rem; /* p-2 */
+            font-size: 1.125rem; /* text-lg */
+            border-radius: 9999px;
+            /* إزالة أي ظل عند الوضع الطبيعي */
+            text-shadow: none; 
+            /* العودة لـ color: #A0522D; تم إزالتها لصالح الألوان الحقيقية أدناه */
+        }
+        /* ---------------------------------- */
+       
+        /* ------------------------------------------- */
+        /* الألوان الحقيقية للأيقونات في الوضع العادي */
+        /* ------------------------------------------- */
+
+        /* فيسبوك */
+        .nav-social-fb {
+            color: #1877F2; /* Facebook Blue */
+        }
+
+        /* إنستغرام */
+        .nav-social-ig {
+            color: #C13584; /* Instagram Purple/Pink */
+        }
+
+       
+        /* إلغاء الخلفية الرمادية عند التمرير حيث سنستخدم تأثير التوهج الآن */
+        .nav-social-icon:hover {
+            background-color: transparent; 
+        }
+
+        /* ------------------------------------------- */
+        /* التوهج المزدوج والانيميشن (عند التمرير) */
+        /* ------------------------------------------- */
+
+        /* ✅ فيسبوك - توهج بلونين (أزرق فاتح وأزرق غامق) */
+        .nav-social-fb:hover {
+            color: #1877F2; 
+            /* توهج مزدوج الأبعاد */
+            text-shadow: 
+                -1px -1px 0px #4267B2,     /* ظل علوي يسار (أزرق غامق) */
+                1px 1px 0px #A8DAFF;       /* ظل سفلي يمين (أزرق فاتح) */
+            /* التكبير والدوران */
+            transform: scale(1.3) rotate(5deg);
+        }
+
+        /* ✅ إنستغرام - توهج بلونين (وردي وذهبي) لمحاكاة التدرج */
+        .nav-social-ig:hover {
+            color: #C13584; 
+            /* توهج مزدوج الأبعاد */
+            text-shadow: 
+                -1px -1px 0px #E1306C,     /* ظل علوي يسار (وردي) */
+                1px 1px 0px #FCAF45;       /* ظل سفلي يمين (ذهبي/برتقالي) */
+            /* التكبير والدوران */
+            transform: scale(1.3) rotate(5deg);
+        }
+        
+        /* ✅ X - توهج بلونين (أسود ورمادي فاتح) لمحاكاة تأثير Glitch */
+        .nav-social-x:hover {
+            color: #000000; 
+            /* توهج مزدوج الأبعاد */
+            text-shadow:
+                -1px -1px 0px #333333,     /* ظل علوي يسار (رمادي داكن) */
+                1px 1px 0px #EEEEEE;       /* ظل سفلي يمين (رمادي فاتح) */
+            /* التكبير والدوران */
+            transform: scale(1.3) rotate(5deg);
+        }
+
+        /* تيك توك - (تأثير الظل المزدوج الأصلي) */
+        .social-icons-desktop .tiktok:hover {
+            color: #000000; 
+            text-shadow: 1px 1px 0px rgba(0, 255, 240, 0.8), -1px -1px 0px rgba(255, 0, 77, 0.8); /* تأثير التظليل المزدوج */
+            transform: scale(1.3) rotate(0deg); 
+        }
+
+
+        nav .search-box input {
+            padding: 8px 12px;
+            border-radius: 20px;
+            border: 1px solid var(--text-dark);
+            background-color: #fffdf5;
+            color: var(--text-dark);
+            outline: none;
+            transition: box-shadow var(--transition-speed) ease, border-color var(--transition-speed) ease;
+            width: 150px;
+        }
+
+        .search-box input:focus {
+            box-shadow: 0 0 0 3px rgba(184, 134, 11, 0.6);
+            border-color: var(--main-gold);
+        }
+
+        
+
+    @media (max-width: 768px) {
+        nav {
+              /* ترتيب العناصر أفقياً وتوزيعها */
+            flex-direction: row !important; 
+            justify-content: space-between !important;
+            align-items: center !important;
+            padding: 5px 15px !important;
+            height: 65px !important; /* ارتفاع ثابت للناف بار */
+            border-radius: 0 !important;
+        }
+      
+
+    /* إخفاء الروابط وصندوق البحث والسوشيال ميديا في الموبايل */
+        nav .nav-links, 
+        nav .search-box, 
+        .social-icons-desktop {
+           display: none !important;
+        }
+
+    /* تصغير اللوجو ليناسب الموبايل */
+       nav .logo img {
+          height: 40px !important;
+          width: auto !important;
+          margin-bottom: 0 !important;
+        }
+
+    /* إظهار زر القائمة (الهمبرجر) وزر السلة بجانب بعض */
+       .nav-controls-mobile {
+           display: flex !important;
+           align-items: center;
+           gap: 15px;
+        }
+    }
+
+        /* ---------------------------------- */
+        /* ✅ Cover Section (Hero) */
+        /* ---------------------------------- */
+        .cover-container {
+            padding: 20px 5%;
+            display: flex;
+            justify-content: center;
+            
+        }
+
+        .cover-box {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            background-color: #FEFBEA;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(184, 134, 11, 0.2);
+            max-width: 1200px;
+            width: 100%;
+            flex-wrap: wrap;
+        }
+        
+        .cover-text {
+            flex: 1;
+            min-width: 300px;
+            color: var(--text-dark);
+            line-height: 2;
+            font-size: 18px;
+            direction: ltr; /* النص الإنجليزي يظل لليسار */
+            text-align: left;
+        }
+
+        .cover-text h2 {
+            font-size: 2.2rem;
+            color: var(--main-gold);
+            margin-top: 0;
+            border-bottom: 3px solid var(--main-gold);
+            padding-bottom: 10px;
+            display: inline-block;
+        }
+
+
+        @media (max-width: 1024px) {
+            .cover-box {
+                flex-direction: row-reverse;
+                text-align: center;
+                gap: 20px;
+
+            }
+
+            .cover-box img {
+                order: -1;
+            }
+            .cover-text {
+                direction: rtl;
+                text-align: center;
+            }
+        }
+
+        /* ---------------------------------- */
+        /* ✅ Product Grid & Cards */
+        /* ---------------------------------- */
+        h1 {
+            text-align: center;
+            margin: 40px 0 30px;
+            color: var(--text-dark);
+            font-size: 2.5rem;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 25px;
+            padding: 0 5%;
+            margin: 0 auto 50px auto;
+            max-width: 1400px;
+        }
+
+        .product-card {
+            position: relative;
+            background-color: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            transition: transform var(--transition-speed) ease, box-shadow var(--transition-speed) ease;
+            cursor: pointer;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(184, 134, 11, 0.3);
+        }
+
+        .img-container {
+            width: 100%;
+            padding-top: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 20px 20px 0 0;
+        }
+
+        .details-btn {
+            position: absolute;
+            bottom: -50px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            background-color: var(--background-light);
+            box-shadow: 0 -10px 15px 5px rgba(0, 0, 0, 0.05);
+            width: 100%;
+            padding: 15px 0;
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: bold;
+            border-radius: 0 0 20px 20px;
+            transition: bottom var(--transition-speed) ease, background-color var(--transition-speed) ease, color var(--transition-speed) ease;
+            z-index: 10;
+        }
+
+        .product-card:hover .details-btn {
+            bottom: 0px;
+            background-color: var(--main-gold);
+            color: #FFFFFF;
+        }
+.animated-element.in-view {
+    opacity: 1;
+    transform: translateY(0);
+}
+.section-title {
+    color: var(--main-gold);
+    font-size: 2rem;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 50px;
+    position: relative;
+}
+        /* ---------------------------------- */
+        /* ✅ Testimonials */
+        /* ---------------------------------- */
+
+        .testimonial-card {
+            background-color: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            margin: 15px;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            transition: background-color var(--transition-speed) ease;
+        }
+
+        .testimonial-card:hover {
+            background-color: #fcf6f0;
+        }
+
+        .rating-stars {
+            color: #FFD700;
+            /* Gold */
+            margin-bottom: 10px;
+        }
+
+        .reviewer-name {
+            font-weight: 700;
+            color: var(--accent-olive);
+            margin-top: 15px;
+        }
+        /* ---------------------------------- */
+        /* ✅ Footer / WhatsApp (كما هو) */
+        /* ---------------------------------- */
+
+        .whatsapp-order {
+            text-align: center;
+            margin: 50px auto;
+            max-width: 90%;
+        }
+
+        .whatsapp-btn {
+            display: inline-block;
+            background-color: #25D366;
+            color: white;
+            padding: 14px 25px;
+            border-radius: 30px;
+            font-size: 18px;
+            text-decoration: none;
+            margin-top: 15px;
+            transition: background-color var(--transition-speed) ease, transform var(--transition-speed) ease, box-shadow var(--transition-speed) ease;
+            box-shadow: 0 5px 15px rgba(37, 211, 102, 0.4);
+        }
+
+        .whatsapp-btn:hover {
+            background-color: #1DA851;
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 8px 20px rgba(37, 211, 102, 0.6);
+        }
+
+        .whatsapp-btn i {
+            margin-left: 8px;
+        }
+
+        .order-form {
+            margin-top: 40px;
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .order-form h2 {
+            color: var(--text-dark);
+        }
+
+        .order-form iframe {
+            border: 2px solid var(--main-gold);
+            border-radius: 10px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: var(--text-dark);
+            background-color: #F0E6D0;
+            margin-top: 40px;
+        }

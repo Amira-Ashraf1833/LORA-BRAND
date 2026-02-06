@@ -1,0 +1,309 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LORA | منتجات العناية بالبشرة والشعر</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- تضمين الخطوط والأيقونات الأساسية -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+   <link rel="stylesheet" href="css.css">
+      <!-- ✅ إعدادات Tailwind لتحديد الألوان والخطوط (مهم لتعريف الألوان المخصصة) -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary-color': '#A0522D', // لون أساسي (طيني/بني عميق)
+                        'secondary-color': '#D4AF37', // لون ثانوي (ذهبي)
+                        'accent-color': '#B8860B', // لون السعر/التركيز
+                        'nav-bg': '#FFFBF5', // لون خلفية شريط التنقل
+                    },
+                    fontFamily: {
+                        sans: ['Cairo', 'sans-serif'],
+                    },
+                },
+            }
+        }
+     const menuBtn = document.getElementById('menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden'); // إظهار وإخفاء القائمة
+        });
+
+    </script>
+
+  
+</head>
+
+
+<body>
+    <!-- ---------------------------------- -->
+    <!-- ✅ شريط التنقل (Navbar)-->
+    <!-- ---------------------------------- -->
+    <nav id="main-navbar" class="fixed top-0 left-0 w-full z-50 bg-nav-bg shadow-soft transition-all duration-300">
+    <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+        
+        <a href="#" class="flex items-center space-x-2 space-x-reverse text-2xl md:text-3xl font-bold text-accent-color hover:text-primary-color transition-colors duration-300">
+            <img src="./images/logo.png" alt="شعار لورا" class="w-10 h-10 md:w-12 md:h-12 rounded-full border-2 border-primary-color object-cover shadow-md">
+            <span class="text-lg sm:text-xl md:text-2xl font-bold">LORA</span>
+        </a>
+
+        <ul class="hidden md:flex space-x-8 space-x-reverse text-lg">
+            <li><a href="#hero-section" class="text-text-dark hover:text-accent-color border-b-2 border-transparent hover:border-accent-color pb-1 transition-all duration-300">الرئيسية</a></li>
+            <li><a href="#products-section" class="text-text-dark hover:text-accent-color border-b-2 border-transparent hover:border-accent-color pb-1 transition-all duration-300">المنتجات</a></li>
+            <li><a href="#testimonials" class="text-text-dark hover:text-accent-color border-b-2 border-transparent hover:border-accent-color pb-1 transition-all duration-300">عنّا</a></li>
+            <li><a href="#contact" class="text-text-dark hover:text-accent-color border-b-2 border-transparent hover:border-accent-color pb-1 transition-all duration-300">تواصل معنا</a></li>
+        </ul>
+
+        <div class="hidden lg:flex items-center space-x-3 space-x-reverse">
+            <a href="https://www.instagram.com/lora_brand_by_dr_aya?igsh=MTJtbWw5cnppZWdrMw==" target="_blank" class="text-xl text-pink-600 hover:scale-110 transition-transform"><i class="fab fa-instagram"></i></a>
+            <a href="https://www.facebook.com/groups/920607008955380/?ref=share&mibextid=adzO7l" target="_blank" class="text-xl text-blue-600 hover:scale-110 transition-transform"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://chat.whatsapp.com/LPXsjigj9nuGMoo0GpaZi6" target="_blank" class="text-xl text-green hover:scale-110 transition-transform" style="color: rgb(64, 167, 64);"><i class="fab fa-whatsapp"></i></a>
+        </div>
+
+        <div class="flex items-center space-x-1 md:space-x-4 space-x-reverse">
+            <button aria-label="سلة المشتريات" class="relative text-2xl text-text-dark hover:text-accent-color p-2 rounded-full hover:bg-background-light" onclick="showCartModal()">
+                <i class="fas fa-shopping-bag"></i>
+                <span id="cart-count" class="absolute top-0 right-0 transform translate-x-1/4 -translate-y-1/4 bg-primary-color text-white text-[10px] font-bold rounded-full h-5 w-5 flex items-center justify-center border-2 border-nav-bg">0</span>
+            </button>
+
+            <button aria-label="المفضلة" class="hidden sm:block relative text-2xl text-text-dark hover:text-accent-color p-2 rounded-full hover:bg-background-light" onclick="showFavoritesModal()">
+                <i class="fas fa-heart"></i>
+                <span id="favorites-count" class="absolute top-0 right-0 transform translate-x-1/4 -translate-y-1/4 bg-red-500 text-white text-[10px] font-bold rounded-full h-5 w-5 flex items-center justify-center border-2 border-nav-bg">0</span>
+            </button>
+            
+            <button class="hidden md:block text-2xl text-text-dark hover:text-accent-color p-2" onclick="showLoginModal()">
+                <i class="fas fa-sign-in-alt"></i>
+            </button>
+
+            <button class="md:hidden text-2xl text-text-dark hover:text-accent-color p-2" id="menu-button">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden md:hidden bg-nav-bg w-full border-t border-gray-200 shadow-xl overflow-hidden">
+        <ul class="flex flex-col p-4 space-y-3 text-right">
+            <li><a href="#hero-section" class="flex items-center p-3 text-text-dark hover:bg-background-light rounded-lg"><i class="fas fa-home ml-3"></i> الرئيسية</a></li>
+            <li><a href="#products-section" class="flex items-center p-3 text-text-dark hover:bg-background-light rounded-lg"><i class="fas fa-th-large ml-3"></i> المنتجات</a></li>
+            <li><a href="#" onclick="showFavoritesModal()" class="flex items-center p-3 text-text-dark hover:bg-background-light rounded-lg sm:hidden"><i class="fas fa-heart ml-3 text-red-500"></i> المفضلة</a></li>
+            <li><a href="#" onclick="showLoginModal()" class="flex items-center p-3 text-text-dark hover:bg-background-light rounded-lg"><i class="fas fa-user-circle ml-3"></i> حسابي / دخول</a></li>
+            <li><a href="#contact" class="flex items-center p-3 text-text-dark hover:bg-background-light rounded-lg"><i class="fas fa-phone-alt ml-3"></i> تواصل معنا</a></li>
+            
+            <li class="flex justify-center space-x-6 space-x-reverse pt-4 border-t border-gray-100">
+                <a href="..." class="text-2xl text-pink-600"><i class="fab fa-instagram"></i></a>
+                <a href="..." class="text-2xl text-blue-600"><i class="fab fa-facebook-f"></i></a>
+                <a href="..." class="text-2xl text-black"><i class="fab fa-tiktok"></i></a>
+            </li>
+        </ul>
+    </div>
+</nav>
+    
+    <!-- ✅ فاصل لتأمين المسافة أسفل شريط التنقل الثابت -->
+    <div id="navbar-spacer" class="h-[76px]"></div>
+
+
+
+   
+    <!-- ✅ Cover Section (Hero) -->
+    
+    <section class="cover-container" id="hero-section">
+        <div class="cover-box">
+            <img src="./images/logo.png" alt="صورة غلاف المتجر" class="animated-element" data-delay="0.2s">
+            <div class="cover-text">
+               
+                <h2 class="animated-element" data-delay="0.6s">منتجات لورا:</h2>
+                <p class="animated-element" data-delay="0.8s">مصنوعة من مكونات طبيعية وآمنة تمامًا.</p>
+                <p class="animated-element" data-delay="1.0s">تعالج المشكلة من الجذور: تساقط الشعر، الهيشان، الجفاف، والبهتان.</p>
+                <p class="animated-element" data-delay="1.2s">مجموعة متكاملة تُغنيكِ عن استخدام أي منتجات أخرى.</p>
+            </div>
+        </div>
+    </section>
+    <!-- ✅ حاوية المحتوى الديناميكي (SPA) - يتم تحديثها بواسطة JavaScript -->
+    <main id="app-content" class="min-h-screen py-8"></main>
+         <!-- قسم آراء العملاء -->
+<section id="testimonials" class="py-16 md:py-24 bg-background-light">
+         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="section-title animated-element">ماذا يقول عملاؤنا؟</h2>
+            <div class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6 animated-element" style="transition-delay: 0.6s;">
+                <div class="testimonial-card">
+                    <div class="rating-stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                            class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <p class="text-gray-700 italic flex-grow">"أفضل كريم استخدمته على الإطلاق! لاحظت فرقاً كبيراً في نعومة بشرتي وقوة شعري من أول أسبوعين. أنصح به بشدة."</p>
+                    <p class="reviewer-name">الاء اشرف , القاهرة </p>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="rating-stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                            class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="text-gray-700 italic flex-grow">"منتجات لورا غيرت روتيني اليومي. الرائحة مريحة والامتصاص سريع، والأهم هو النتائج الفعالة."</p>
+                    <p class="reviewer-name">سلمى مصطفى , القاهرة </p>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="rating-stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                            class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <p class="text-gray-700 italic flex-grow">"كانت بشرتي جافة جداً، لكن هذا الكريم أعاد لها الحياة والنضارة. شكراً LORA على هذه الجودة!"</p>
+                    <p class="reviewer-name">ايمان عبد المنعم , القاهرة</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+ <!-- ✅ طلب عبر واتساب -->
+    <section id="contact" class="whatsapp-order animated-element" data-delay="0.1s">
+        <h2> اطلبي مباشرة عبر واتساب</h2>
+        <a href="https://wa.me/201098575720?text=أرغب%20في%20طلب%20منتج%20لورا" target="_blank" class="whatsapp-btn">
+            <i class="fab fa-whatsapp"></i> اطلب عبر واتساب
+        </a>
+        <!-- ✅ نموذج طلب عبر Google Forms -->
+        <!-- <section class="order-form animated-element" data-delay="0.3s">
+            <h2>اطلبي الآن عبر النموذج</h2>
+            <iframe src="https://forms.gle/oerfkiKXMhiNeb8x8" width="100%" height="600" frameborder="0" marginheight="0"
+                marginwidth="0">يتم تحميل النموذج...</iframe>
+        </section> -->
+    </section>
+
+    <!-- ✅ Footer أو روابط تحتية -->
+    <footer>
+        <p>&copy; 2024 LORA Skin & Hair Products. جميع الحقوق محفوظة.</p>
+    </footer>
+<!-- ---------------------------------- -->
+    <!-- ✅ 1. Modal لسلة المشتريات (Cart) -->
+    <!-- ---------------------------------- -->
+    <div id="cart-modal" class="fixed inset-0 bg-black bg-opacity-50 z-[100] hidden items-center justify-center p-4" aria-modal="true" role="dialog">
+        <div class="bg-white rounded-xl max-w-xl w-full max-h-[90vh] overflow-y-auto p-6 shadow-2xl transform transition-all duration-300 scale-95 opacity-0" id="cart-content">
+            <div class="flex justify-between items-center border-b pb-3 mb-4">
+                <h3 class="text-3xl font-bold text-primary-color flex items-center">
+                    <i class="fas fa-shopping-bag ml-3 text-accent-color"></i> سلة المشتريات
+                </h3>
+                <button aria-label="إغلاق" onclick="hideCartModal()" class="text-gray-500 hover:text-red-500 text-3xl transition-colors duration-300">&times;</button>
+            </div>
+            
+            <div id="cart-items-list" class="space-y-4">
+                <!-- المنتجات المضافة ستضاف هنا بواسطة JavaScript -->
+                <p id="empty-cart" class="text-center text-gray-500 text-lg">سلة المشتريات فارغة.</p>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-dashed">
+                <div class="flex justify-between items-center text-2xl font-bold text-text-dark mb-4">
+                    <span>الإجمالي:</span>
+                    <span id="cart-total" class="text-accent-color">0.00 ج.م</span>
+                </div>
+               <button onclick="redirectToWhatsapp()" class="w-full bg-secondary-color text-white text-xl font-bold py-3 rounded-lg hover:bg-accent-color transition duration-300 transform hover:-translate-y-0.5 shadow-lg">
+                    إتمام الطلب
+                </button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ---------------------------------- -->
+    <!-- ✅ 2. Modal لعرض المنتجات المفضلة -->
+    <!-- ---------------------------------- -->
+    <div id="favorites-modal" class="fixed inset-0 bg-black bg-opacity-50 z-[100] hidden items-center justify-center p-4" aria-modal="true" role="dialog">
+        <div class="bg-white rounded-xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-6 shadow-2xl transform transition-all duration-300 scale-95 opacity-0" id="favorites-content">
+            <div class="flex justify-between items-center border-b pb-3 mb-4">
+                <h3 class="text-2xl font-bold text-primary-color">المنتجات المفضلة</h3>
+                <button aria-label="إغلاق" onclick="hideFavoritesModal()" class="text-gray-500 hover:text-red-500 text-3xl transition-colors duration-300">&times;</button>
+            </div>
+            <div id="favorites-list" class="space-y-4">
+                <!-- المنتجات المفضلة ستضاف هنا بواسطة JavaScript -->
+                <p id="empty-favorites" class="text-center text-gray-500 text-lg">لم تقم بإضافة أي منتج للمفضلة بعد.</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- ---------------------------------- -->
+    <!-- ✅ 3. Modal لتسجيل الدخول (Login) -->
+    <!-- ---------------------------------- -->
+    <div id="login-modal" class="fixed inset-0 bg-black bg-opacity-50 z-[100] hidden items-center justify-center p-4" aria-modal="true" role="dialog">
+        <div class="bg-white rounded-xl max-w-sm w-full p-8 shadow-2xl transform transition-all duration-300 scale-95 opacity-0" id="login-content">
+            <div class="flex justify-between items-center border-b pb-3 mb-6">
+                <h3 class="text-3xl font-bold text-primary-color flex items-center">
+                    <i class="fas fa-sign-in-alt ml-3 text-accent-color"></i> تسجيل الدخول
+                </h3>
+                <button aria-label="إغلاق" onclick="hideLoginModal()" class="text-gray-500 hover:text-red-500 text-3xl transition-colors duration-300">&times;</button>
+            </div>
+            
+            <form class="space-y-5">
+                <div>
+                    <label for="login-email" class="block text-sm font-medium text-gray-700 mb-1">البريد الإلكتروني</label>
+                    <input type="email" id="login-email" name="email" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-accent-color focus:border-accent-color transition duration-300 text-lg">
+                </div>
+                <div>
+                    <label for="login-password" class="block text-sm font-medium text-gray-700 mb-1">كلمة المرور</label>
+                    <input type="password" id="login-password" name="password" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-accent-color focus:border-accent-color transition duration-300 text-lg">
+                </div>
+                <button type="submit" class="w-full bg-primary-color text-white text-xl font-bold py-3 rounded-lg hover:bg-accent-color transition duration-300 transform hover:-translate-y-0.5 shadow-lg">
+                    دخول
+                </button>
+            </form>
+            <p class="text-center text-sm mt-4 text-gray-600">
+                ليس لديك حساب؟ 
+                <a href="#" onclick="hideLoginModal(); showRegisterModal();" class="text-accent-color hover:underline font-semibold">أنشئ حساباً جديداً</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- ---------------------------------- -->
+    <!-- ✅ 4. Modal لإنشاء حساب (Register) -->
+    <!-- ---------------------------------- -->
+    <div id="register-modal" class="fixed inset-0 bg-black bg-opacity-50 z-[100] hidden items-center justify-center p-4" aria-modal="true" role="dialog">
+        <div class="bg-white rounded-xl max-w-sm w-full p-8 shadow-2xl transform transition-all duration-300 scale-95 opacity-0" id="register-content">
+            <div class="flex justify-between items-center border-b pb-3 mb-6">
+                <h3 class="text-3xl font-bold text-primary-color flex items-center">
+                    <i class="fas fa-user-plus ml-3 text-accent-color"></i> إنشاء حساب
+                </h3>
+                <button aria-label="إغلاق" onclick="hideRegisterModal()" class="text-gray-500 hover:text-red-500 text-3xl transition-colors duration-300">&times;</button>
+            </div>
+            
+            <form class="space-y-5">
+                 <div>
+                    <label for="register-name" class="block text-sm font-medium text-gray-700 mb-1">الاسم الكامل</label>
+                    <input type="text" id="register-name" name="name" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-accent-color focus:border-accent-color transition duration-300 text-lg">
+                </div>
+                <div>
+                    <label for="register-email" class="block text-sm font-medium text-gray-700 mb-1">البريد الإلكتروني</label>
+                    <input type="email" id="register-email" name="email" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-accent-color focus:border-accent-color transition duration-300 text-lg">
+                </div>
+                <div>
+                    <label for="register-password" class="block text-sm font-medium text-gray-700 mb-1">كلمة المرور</label>
+                    <input type="password" id="register-password" name="password" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-accent-color focus:border-accent-color transition duration-300 text-lg">
+                </div>
+                <button type="submit" class="w-full bg-primary-color text-white text-xl font-bold py-3 rounded-lg hover:bg-accent-color transition duration-300 transform hover:-translate-y-0.5 shadow-lg">
+                    تسجيل
+                </button>
+            </form>
+            <p class="text-center text-sm mt-4 text-gray-600">
+                لديك حساب بالفعل؟ 
+                <a href="#" onclick="hideRegisterModal(); showLoginModal();" class="text-accent-color hover:underline font-semibold">سجل دخولك الآن</a>
+            </p>
+        </div>
+    </div>
+
+  <!-- ------------------------------------------------ -->
+    <!-- ✅ 5. Modal لعرض تفاصيل المنتج (Product Detail) -->
+    <!-- ------------------------------------------------ -->
+    <div id="product-detail-modal" class="fixed inset-0 bg-black bg-opacity-50 z-[110] hidden items-center justify-center p-4" aria-modal="true" role="dialog">
+        <div class="bg-white rounded-xl max-w-4xl w-full max-h-[90vh] overflow-y-auto p-6 shadow-2xl transform transition-all duration-300 scale-95 opacity-0" id="product-detail-content">
+            <!-- المحتوى سيتم إدراجه بواسطة JavaScript هنا -->
+        </div>
+    </div>
+
+
+<script src="./script.js"></script>
+
+</body>
+
+</html>
